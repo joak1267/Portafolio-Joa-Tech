@@ -39,10 +39,12 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     
     <!-- Favicon -->
-    <link rel="icon" href="./img/icons8-computer-60.ico">
+    <link rel="icon" type="image/x-icon" href="img/joatech-favicon.ico">
+    <link rel="icon" type="image/png" sizes="256x256" href="img/joatech-favicon.png">
+    <link rel="apple-touch-icon" href="img/joatech-favicon.png">
     
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style-final.css?v=20261210">
+    <link rel="stylesheet" href="style-final.css?v=20261211">
     
     <!-- EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -94,7 +96,7 @@
         <div class="container">
             <a class="navbar-brand" href="#">
                 <div class="brand-logo">
-                    <i class="fas fa-code"></i>
+                    <img src="img/joatech-logo.png" alt="Joa Tech" class="brand-logo-img">
                     <span class="brand-text">Joa Tech</span>
                 </div>
             </a>
@@ -144,7 +146,8 @@
                         Joaquín <span class="highlight typed-name">Gil</span> Apesteguia
                     </h1>
                     <div class="availability-badge animate__animated animate__fadeInUp">
-                        <span class="availability-dot"></span> Disponible para proyectos
+                        <span class="availability-dot"></span>
+                        <span>Disponible · Proyectos freelance &amp; roles Jr.</span>
                     </div>
                     <h2 class="role animate__animated animate__fadeInUp">
                         <span class="dynamic-text">
@@ -168,12 +171,6 @@
                         <a href="#contact" class="btn btn-outline-light btn-hover-effect">
                             <i class="fas fa-envelope me-2"></i>Contactar
                         </a>
-                    </div>
-                    <div class="profile-tech-stack animate__animated animate__fadeInUp">
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Node.js</span>
-                        <span>Python</span>
                     </div>
                 </div><!-- fin col texto -->
             </div><!-- fin row -->
@@ -202,61 +199,56 @@
             </div>
             
             <div class="personal-info-card" data-aos="fade-up" data-aos-delay="200">
-                <h3>Perfil Profesional</h3>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="info-item hover-lift">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <strong>Ubicación:</strong>
-                                <p>Buenos Aires, Argentina · Disponible para trabajo remoto</p>
-                            </div>
+                <div class="personal-info-header">
+                    <h3>Perfil Profesional</h3>
+                    <span class="personal-info-tag">
+                        <i class="fas fa-map-marker-alt me-2"></i>Buenos Aires, AR · Remoto / Híbrido
+                    </span>
+                </div>
+
+                <div class="profile-meta-grid">
+                    <div class="profile-meta-item">
+                        <div class="profile-meta-icon">
+                            <i class="fas fa-graduation-cap"></i>
                         </div>
-                        <div class="info-item hover-lift">
-                            <i class="fas fa-language"></i>
-                            <div>
-                                <strong>Idiomas:</strong>
-                                <p>Español (nativo) · Inglés (intermedio — certificado)</p>
-                            </div>
+                        <div>
+                            <span class="profile-meta-label">Formación</span>
+                            <p class="profile-meta-value">Técnico E.T. N°35 · Ingreso UTN FRBA</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="info-item hover-lift">
-                            <i class="fas fa-briefcase"></i>
-                            <div>
-                                <strong>Disponibilidad:</strong>
-                                <p>Freelance y posiciones junior · Respuesta en menos de 24hs</p>
-                            </div>
+                    <div class="profile-meta-item">
+                        <div class="profile-meta-icon">
+                            <i class="fas fa-laptop-code"></i>
                         </div>
-                        <div class="info-item hover-lift">
-                            <i class="fas fa-graduation-cap"></i>
-                            <div>
-                                <strong>Formación:</strong>
-                                <p>Técnico en Programación · E.T. N°35 Latzina (2018–2024)</p>
-                            </div>
+                        <div>
+                            <span class="profile-meta-label">Especialidad</span>
+                            <p class="profile-meta-value">Full Stack Web &amp; Automatización</p>
+                        </div>
+                    </div>
+                    <div class="profile-meta-item">
+                        <div class="profile-meta-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div>
+                            <span class="profile-meta-label">Idiomas</span>
+                            <p class="profile-meta-value">Español (nativo) · Inglés (intermedio)</p>
                         </div>
                     </div>
                 </div>
                 
-                <div class="animated-stats mt-4" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="stat-item">
-                                <div class="stat-number" data-count="2">0</div>
-                                <div class="stat-label">Años en Desarrollo Web</div>
-                            </div>
+                <div class="animated-stats" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="profile-stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="2">0</div>
+                            <div class="stat-label">Años en Desarrollo Web</div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="stat-item">
-                                <div class="stat-number" data-count="10">0</div>
-                                <div class="stat-label">Proyectos Completados</div>
-                            </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="10">0</div>
+                            <div class="stat-label">Proyectos Completados</div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="stat-item">
-                                <div class="stat-number" data-count="4">0</div>
-                                <div class="stat-label">Certificaciones</div>
-                            </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="4">0</div>
+                            <div class="stat-label">Certificaciones</div>
                         </div>
                     </div>
                 </div>
