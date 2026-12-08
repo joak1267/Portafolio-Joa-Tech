@@ -1048,6 +1048,8 @@ section {
     background-color: rgba(67, 97, 238, 0.1);
     border: 1px solid rgba(67, 97, 238, 0.22);
     margin-bottom: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .edu-pill--active {
@@ -1240,65 +1242,141 @@ section {
     background-color: var(--light-color);
 }
 
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
 .experience-card {
     background-color: var(--card-bg);
     border-radius: var(--border-radius-lg);
-    padding: 40px;
-    margin-bottom: 30px;
+    padding: 32px;
     box-shadow: var(--shadow-md);
-    border-left: 5px solid var(--accent-color);
+    border: 1px solid var(--gray-light);
     transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
-.experience-header {
+.experience-card--featured {
+    margin-bottom: 24px;
+    border-color: rgba(67, 97, 238, 0.25);
+    height: auto;
+}
+
+.dark-theme .experience-card--featured {
+    border-color: rgba(144, 168, 255, 0.28) !important;
+}
+
+.experience-top {
     display: flex;
     align-items: flex-start;
-    margin-bottom: 20px;
-    gap: 20px;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.experience-meta {
+    flex: 1;
+    min-width: 0;
 }
 
 .experience-icon {
-    width: 60px;
-    height: 60px;
-    background: rgba(247, 37, 133, 0.1);
-    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    background: rgba(247, 37, 133, 0.12);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--accent-color);
-    font-size: 1.5rem;
+    font-size: 1.3rem;
 }
 
 .experience-card h3 {
     color: var(--primary-color);
-    margin-bottom: 5px;
-    font-size: 1.5rem;
+    margin-bottom: 4px;
+    font-size: 1.3rem;
+    line-height: 1.3;
 }
 
 .position {
-    color: var(--secondary-color);
+    color: var(--accent-color);
     font-weight: 600;
-    font-size: 1.1rem;
-    margin-bottom: 5px;
+    font-size: 0.98rem;
+    margin-bottom: 0;
 }
 
 .exp-list {
     list-style: none;
     padding-left: 0;
+    margin-bottom: 20px;
 }
 
 .exp-list li {
-    margin-bottom: 12px;
-    padding-left: 30px;
-    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 11px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--gray-color);
+}
+
+.exp-list li:last-child {
+    margin-bottom: 0;
 }
 
 .exp-list li i {
-    position: absolute;
-    left: 0;
-    top: 3px;
-    color: var(--success-color);
-    font-size: 0.9rem;
+    margin-top: 4px;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.12);
+    color: #0d9488;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+}
+
+.dark-theme .exp-list li i {
+    background: rgba(52, 211, 153, 0.16);
+    color: #34d399;
+}
+
+.exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-light);
+}
+
+.dark-theme .exp-tags {
+    border-top-color: #3f3f46;
+}
+
+.exp-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--dark-color);
+    background-color: rgba(67, 97, 238, 0.06);
+    border: 1px solid rgba(67, 97, 238, 0.16);
+}
+
+.dark-theme .exp-tag {
+    color: #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Habilidades */
@@ -2508,12 +2586,14 @@ footer p {
     .profile-meta-grid,
     .profile-stats-grid,
     .education-grid,
-    .courses-grid {
+    .courses-grid,
+    .experience-grid {
         grid-template-columns: 1fr;
     }
 
     .personal-info-card,
-    .education-card {
+    .education-card,
+    .experience-card {
         padding: 24px 20px;
     }
 

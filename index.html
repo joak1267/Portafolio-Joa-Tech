@@ -44,7 +44,7 @@
     <link rel="apple-touch-icon" href="img/joatech-favicon.png">
     
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style-final.css?v=20261212">
+    <link rel="stylesheet" href="style-final.css?v=20261213">
     
     <!-- EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -382,58 +382,85 @@
         <div class="container">
             <h2 class="section-title" data-aos="fade-up">Experiencia <span class="highlight">Laboral</span></h2>
 
-            <div class="experience-card hover-grow" data-aos="fade-right">
-                <div class="experience-header">
+            <!-- Experiencia destacada actual -->
+            <article class="experience-card experience-card--featured hover-grow" data-aos="fade-up" data-aos-delay="100">
+                <div class="experience-top">
                     <div class="experience-icon">
                         <i class="fas fa-laptop-code"></i>
                     </div>
-                    <div>
-                        <h3>Joa Tech — Proyectos Freelance</h3>
-                        <p class="position">Desarrollador Web Full Stack &amp; Técnico de Hardware</p>
-                        <p class="date">2024 – Actualidad</p>
+                    <div class="experience-meta">
+                        <div class="experience-meta-head">
+                            <div>
+                                <span class="edu-pill edu-pill--active">2024 – Actualidad</span>
+                                <h3>Joa Tech — Proyectos Freelance</h3>
+                            </div>
+                        </div>
+                        <p class="position">Desarrollador Web Full Stack &amp; Soporte Técnico de Hardware</p>
                     </div>
                 </div>
-                <ul class="exp-list">
-                    <li><i class="fas fa-check"></i> Diseño y puesta en producción de sitios comerciales y sistemas de gestión web (Aaron In Rio, herramientas internas y automatización Python).</li>
-                    <li><i class="fas fa-check"></i> Mantenimiento y reparación técnica de consolas retro, joysticks y optimización de almacenamiento/firmware (GameStick Studio).</li>
-                    <li><i class="fas fa-check"></i> Integración de bases de datos SQL, APIs REST y flujos automatizados orientados a negocios.</li>
-                </ul>
-            </div>
-            
-            <div class="experience-card hover-grow" data-aos="fade-right">
-                <div class="experience-header">
-                    <div class="experience-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div>
-                        <h3>GFM Dispositivos</h3>
-                        <p class="position">Administrador Web & Soporte Técnico</p>
-                        <p class="date">2023 – 2024</p>
-                    </div>
-                </div>
-                <ul class="exp-list">
-                    <li><i class="fas fa-check"></i> Administración completa del sitio web corporativo: actualización de catálogo, edición de contenido y mantenimiento técnico continuo.</li>
-                    <li><i class="fas fa-check"></i> Soporte técnico a clientes, reduciendo tiempos de resolución de consultas sobre productos.</li>
-                    <li><i class="fas fa-check"></i> Configuración y revisión de electrodomésticos antes de entrega, asegurando el estándar de calidad del negocio.</li>
-                </ul>
-            </div>
 
-            <div class="experience-card hover-grow" data-aos="fade-left">
-                <div class="experience-header">
-                    <div class="experience-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div>
-                        <h3>Clan B Beauty Shop</h3>
-                        <p class="position">Marketing Digital & Distribución</p>
-                        <p class="date">2021 – 2023</p>
-                    </div>
+                <div class="experience-featured-body">
+                    <ul class="exp-list exp-list--cols">
+                        <li><i class="fas fa-check"></i><span>Desarrollo y puesta en producción de sitios comerciales y sistemas de gestión web (<em>Aaron In Rio</em>, herramientas internas y automatización en Python).</span></li>
+                        <li><i class="fas fa-check"></i><span>Integración de bases de datos SQL, APIs REST y scripts automatizados de relevamiento de datos.</span></li>
+                        <li><i class="fas fa-check"></i><span>Diagnóstico, reparación y mantenimiento de consolas retro, joysticks y optimización de almacenamiento/firmware (<em>GameStick Studio</em>).</span></li>
+                    </ul>
                 </div>
-                <ul class="exp-list">
-                    <li><i class="fas fa-check"></i> Gestión diaria de redes sociales y plataformas digitales, manteniendo presencia activa de la marca en Instagram y Facebook.</li>
-                    <li><i class="fas fa-check"></i> Creación de contenido visual para campañas de marketing, aumentando la visibilidad orgánica del negocio.</li>
-                    <li><i class="fas fa-check"></i> Coordinación de logística de entregas en CABA, garantizando cumplimiento de pedidos a clientes.</li>
-                </ul>
+
+                <div class="exp-tags">
+                    <span class="exp-tag">Full Stack Web</span>
+                    <span class="exp-tag">Python &amp; SQL</span>
+                    <span class="exp-tag">Hardware &amp; Consolas</span>
+                </div>
+            </article>
+
+            <!-- Grilla inferior: Experiencias previas (2 columnas simétricas) -->
+            <div class="experience-grid">
+                <article class="experience-card hover-grow" data-aos="fade-up" data-aos-delay="180">
+                    <div class="experience-top">
+                        <div class="experience-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="experience-meta">
+                            <span class="edu-pill">2023 – 2024</span>
+                            <h3>GFM Dispositivos</h3>
+                            <p class="position">Administrador Web &amp; Soporte Técnico</p>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li><i class="fas fa-check"></i><span>Administración del sitio web corporativo, catálogo de productos y mantenimiento continuo.</span></li>
+                        <li><i class="fas fa-check"></i><span>Soporte técnico directo a clientes sobre configuración y consultas de productos.</span></li>
+                        <li><i class="fas fa-check"></i><span>Revisión y control técnico de equipos previo a su entrega final.</span></li>
+                    </ul>
+                    <div class="exp-tags">
+                        <span class="exp-tag">Gestión Web</span>
+                        <span class="exp-tag">Soporte Técnico</span>
+                        <span class="exp-tag">Control QA</span>
+                    </div>
+                </article>
+
+                <article class="experience-card hover-grow" data-aos="fade-up" data-aos-delay="240">
+                    <div class="experience-top">
+                        <div class="experience-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="experience-meta">
+                            <span class="edu-pill">2021 – 2023</span>
+                            <h3>Clan B Beauty Shop</h3>
+                            <p class="position">Marketing Digital &amp; Logística</p>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li><i class="fas fa-check"></i><span>Gestión diaria de redes sociales y canales digitales activos de la marca.</span></li>
+                        <li><i class="fas fa-check"></i><span>Creación de piezas visuales para campañas orientadas a visibilidad orgánica.</span></li>
+                        <li><i class="fas fa-check"></i><span>Coordinación operativa y seguimiento de entregas de pedidos en CABA.</span></li>
+                    </ul>
+                    <div class="exp-tags">
+                        <span class="exp-tag">Marketing Digital</span>
+                        <span class="exp-tag">Diseño Visual</span>
+                        <span class="exp-tag">Logística CABA</span>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
