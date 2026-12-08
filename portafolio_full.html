@@ -3,210 +3,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio Completo | Joaquín Gil — Full Stack Developer</title>
+    <title>Catálogo de Proyectos | Joaquín Gil Apesteguia — Full Stack Developer</title>
 
-    <meta name="description" content="Portafolio completo de Joaquín Gil Apesteguia — Desarrollador Full Stack. Proyectos en HTML, CSS, JavaScript, PHP, MySQL, WordPress y más.">
+    <meta name="description" content="Catálogo completo de proyectos reales desarrollados por Joaquín Gil Apesteguia: plataformas SaaS, aplicaciones web full stack, IA, scraping automatizado, sistemas y experiencias interactivas.">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Favicon Joa Tech -->
     <link rel="icon" type="image/x-icon" href="img/joatech-favicon.ico">
     <link rel="icon" type="image/png" sizes="256x256" href="img/joatech-favicon.png">
+    <link rel="apple-touch-icon" href="img/joatech-favicon.png">
 
     <style>
-        /* =============================================
-           VARIABLES — alineadas con style-final.css
-        ============================================= */
         :root {
-            --primary-color:   #4361EE;
+            --primary-color: #4361EE;
+            --primary-dark: #3A56D4;
             --secondary-color: #3A0CA3;
-            --accent-color:    #F72585;
-            --success-color:   #4CC9F0;
-            --dark-color:      #1a1a2e;
-            --light-color:     #f8f9fa;
-            --gray-color:      #6c757d;
-            --gray-light:      #dee2e6;
-            --card-bg:         #ffffff;
-            --font-heading:    'Poppins', sans-serif;
-            --font-body:       'Inter', sans-serif;
+            --accent-color: #F72585;
+            --success-teal: #0d9488;
+            --success-teal-hover: #0f766e;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --gray-color: #64748b;
+            --gray-light: #e2e8f0;
+            --card-bg: #ffffff;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
             --gradient-primary: linear-gradient(135deg, #4361EE, #3A0CA3);
-            --gradient-accent:  linear-gradient(135deg, #F72585, #7209B7);
-            --shadow-md:  0 4px 15px rgba(0,0,0,0.1);
-            --shadow-lg:  0 10px 30px rgba(0,0,0,0.15);
-            --shadow-xl:  0 20px 60px rgba(0,0,0,0.2);
-            --transition: all 0.3s ease;
-            --border-radius: 12px;
+            --gradient-accent: linear-gradient(135deg, #F72585, #7209B7);
+            --shadow-md: 0 4px 20px rgba(15, 23, 42, 0.07);
+            --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+            --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            --border-radius: 14px;
             --border-radius-lg: 20px;
         }
 
-        * { margin:0; padding:0; box-sizing:border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
 
         body {
             font-family: var(--font-body);
             background-color: var(--light-color);
             color: var(--dark-color);
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
-        h1, h2, h3, h4 { font-family: var(--font-heading); }
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+        }
 
-        /* ---- Dark mode ---- */
+        /* ---- Dark mode sincronizado con index.html ---- */
         body.dark-mode {
-            background: #0f0c29;
+            background-color: #121212;
             color: #f0f0f0;
-            --card-bg: #1e1e2e;
-            --gray-light: #333;
+            --card-bg: #1f1f23;
+            --light-color: #121212;
+            --gray-light: #323238;
+            --gray-color: #a1a1aa;
+            --dark-color: #f4f4f5;
         }
 
         /* ============ NAVBAR ============ */
         .portfolio-navbar {
-            background: var(--gradient-primary);
-            padding: 1rem 0;
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(14px);
+            padding: 16px 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 20px rgba(67,97,238,0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .portfolio-navbar {
+            background-color: rgba(20, 20, 24, 0.95);
         }
 
         .nav-brand {
             font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.4rem;
-            color: white;
+            font-weight: 800;
+            font-size: 1.45rem;
+            color: #ffffff;
             text-decoration: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 10px;
         }
 
-        .nav-brand i { color: var(--accent-color); }
+        .nav-brand img {
+            height: 34px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: transform 0.25s ease;
+        }
 
-        .nav-brand:hover { color: rgba(255,255,255,0.85); }
+        .nav-brand:hover img {
+            transform: scale(1.06);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
         .btn-nav-home {
-            padding: 8px 20px;
-            background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.35);
-            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
             border-radius: 50px;
             font-family: var(--font-heading);
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             text-decoration: none;
             transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            white-space: nowrap;
         }
 
         .btn-nav-home:hover {
-            background: white;
+            background: #ffffff;
             color: var(--primary-color);
+            transform: translateY(-2px);
         }
 
         .theme-toggle {
-            background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.35);
-            color: white;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            display: flex;
+            background: var(--gradient-primary);
+            border: none;
+            color: #ffffff;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            font-size: 1.05rem;
             cursor: pointer;
             transition: var(--transition);
-            margin-left: 12px;
         }
 
         .theme-toggle:hover {
-            background: white;
-            color: var(--primary-color);
-            transform: rotate(20deg);
-        }
-
-        body.dark-mode .portfolio-navbar {
-            background: linear-gradient(135deg, #0f0c29, #302b63);
+            transform: rotate(25deg) scale(1.08);
         }
 
         /* ============ HERO ============ */
         .portfolio-hero {
             background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            color: white;
-            padding: 5rem 0 3.5rem;
+            color: #ffffff;
+            padding: 64px 0 56px;
             text-align: center;
             position: relative;
             overflow: hidden;
         }
 
         .hero-pattern {
-            position: absolute; inset: 0;
-            opacity: 0.07;
+            position: absolute;
+            inset: 0;
+            opacity: 0.06;
             background-image:
-                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.8) 2px, transparent 2px),
-                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.8) 2px, transparent 2px);
-            background-size: 60px 60px;
+                linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: rgba(241, 245, 249, 0.92);
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4CC9F0;
+            box-shadow: 0 0 8px rgba(76, 201, 240, 0.75);
         }
 
         .portfolio-hero h1 {
-            font-size: 2.8rem;
+            font-size: clamp(2rem, 4vw, 2.9rem);
             font-weight: 800;
-            margin-bottom: 1.2rem;
-            position: relative;
-            background: linear-gradient(to right, #fff, var(--accent-color));
+            margin-bottom: 14px;
+            background: linear-gradient(to right, #ffffff, #f72585);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .portfolio-hero .lead {
-            font-size: 1.05rem;
+            font-size: 1.04rem;
             max-width: 680px;
-            margin: 0 auto 2rem;
-            color: rgba(255,255,255,0.85);
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.85);
             line-height: 1.7;
-            position: relative;
         }
 
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            position: relative;
-            margin-top: 1.5rem;
+        .hero-metrics-bar {
+            max-width: 680px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
         }
 
-        .stat-item {
-            background: rgba(255,255,255,0.12);
-            backdrop-filter: blur(10px);
-            padding: 1rem 2rem;
+        .hero-metric-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
             border-radius: var(--border-radius);
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: var(--transition);
+            padding: 16px 12px;
         }
 
-        .stat-item:hover {
-            transform: translateY(-4px);
-            background: rgba(255,255,255,0.2);
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent-color);
+        .hero-metric-num {
             display: block;
+            font-family: var(--font-heading);
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #4CC9F0;
+            line-height: 1.1;
+            margin-bottom: 4px;
         }
 
-        .stat-label {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.8);
+        .hero-metric-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.4px;
+            color: rgba(255, 255, 255, 0.82);
         }
 
         /* ============ FILTROS ============ */
-        .filter-section {
-            margin: 2.5rem 0;
+        .catalog-controls {
+            padding: 38px 0 28px;
             text-align: center;
         }
 
@@ -214,20 +264,23 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 0.75rem;
+            gap: 10px;
         }
 
         .filter-tag {
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            border: 2px solid var(--gray-light);
+            padding: 9px 20px;
+            border-radius: 999px;
+            border: 1.5px solid var(--gray-light);
             color: var(--gray-color);
-            background: white;
+            background: var(--card-bg);
             cursor: pointer;
             font-family: var(--font-heading);
             font-size: 0.88rem;
             font-weight: 600;
             transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .filter-tag:hover {
@@ -238,24 +291,41 @@
 
         .filter-tag.active {
             background: var(--gradient-primary);
-            color: white;
+            color: #ffffff;
             border-color: transparent;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 6px 18px rgba(67, 97, 238, 0.28);
         }
 
-        body.dark-mode .filter-tag {
-            background: #1e1e2e;
-            border-color: #333;
-            color: #aaa;
+        .filter-count {
+            font-size: 0.76rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(67, 97, 238, 0.1);
+            color: inherit;
         }
 
-        body.dark-mode .filter-tag:hover {
-            border-color: var(--primary-color);
-            color: var(--accent-color);
+        .filter-tag.active .filter-count {
+            background: rgba(255, 255, 255, 0.22);
         }
 
-        /* ============ CARDS DE PROYECTOS ============ */
-        .projects-section { padding: 0 0 3rem; }
+        /* ============ GRILLA 3x3 ============ */
+        .projects-section {
+            padding: 0 0 64px;
+        }
+
+        .projects-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-item-wrap {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .project-item-wrap.is-hidden {
+            display: none;
+        }
 
         .project-card {
             background: var(--card-bg);
@@ -265,56 +335,56 @@
             height: 100%;
             display: flex;
             flex-direction: column;
-            transition: var(--transition);
             border: 1px solid var(--gray-light);
-            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-            background: var(--gradient-accent);
-            opacity: 0;
-            transition: opacity 0.3s;
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(67, 97, 238, 0.35);
         }
-
-        .project-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-xl); }
-        .project-card:hover::before { opacity: 1; }
 
         .project-image {
             width: 100%;
-            height: 220px;
+            aspect-ratio: 16 / 9;
             overflow: hidden;
             position: relative;
-            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-bottom: 1px solid var(--gray-light);
+            background-color: #0f172a;
         }
 
         .project-image img {
-            width: 100%; height: 100%;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
+            object-position: center;
+            transition: transform 0.45s ease;
         }
 
-        .project-card:hover .project-image img { transform: scale(1.07); }
+        .project-card:hover .project-image img {
+            transform: scale(1.04);
+        }
 
         .project-badge {
             position: absolute;
-            top: 1rem; right: 1rem;
-            background: var(--gradient-primary);
-            color: white;
-            padding: 0.25rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
+            top: 12px;
+            right: 12px;
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
             font-weight: 600;
+            letter-spacing: 0.3px;
             z-index: 2;
-            box-shadow: var(--shadow-md);
         }
 
         .project-content {
-            padding: 1.5rem;
-            flex-grow: 1;
+            padding: 24px;
+            flex: 1;
             display: flex;
             flex-direction: column;
         }
@@ -322,161 +392,204 @@
         .project-content h3 {
             font-size: 1.2rem;
             font-weight: 700;
-            margin-bottom: 0.6rem;
+            margin-bottom: 8px;
             color: var(--primary-color);
+        }
+
+        body.dark-mode .project-content h3 {
+            color: #90a8ff;
         }
 
         .project-content p {
             color: var(--gray-color);
-            font-size: 0.92rem;
+            font-size: 0.91rem;
             line-height: 1.6;
-            flex-grow: 1;
-            margin-bottom: 1rem;
+            margin-bottom: 16px;
         }
-
-        /* --- NUEVOS ESTILOS PARA ROL Y STATUS --- */
-        .project-role {
-            font-size: 0.85rem;
-            color: var(--gray-color);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-        }
-        
-        body.dark-mode .project-role { color: #aaa; }
-        
-        .project-status { font-weight: 600; margin-left: 4px; }
-        .project-status--live { color: #10b981; } /* Verde para producción */
-        .project-status--demo { color: #f59e0b; } /* Naranja para demos */
-        /* -------------------------------------- */
 
         .project-tech {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-bottom: 1.2rem;
+            gap: 6px;
+            margin-bottom: 14px;
         }
 
-        .tech-tag {
-            background: rgba(67,97,238,0.08);
+        .tech-chip {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(67, 97, 238, 0.08);
             color: var(--primary-color);
-            padding: 0.2rem 0.7rem;
-            border-radius: 20px;
-            font-size: 0.78rem;
+            border: 1px solid rgba(67, 97, 238, 0.22);
+            border-radius: 999px;
+            font-size: 0.75rem;
             font-weight: 600;
-            border: 1px solid rgba(67,97,238,0.2);
+            font-family: var(--font-heading);
+        }
+
+        body.dark-mode .tech-chip {
+            background: rgba(67, 97, 238, 0.18);
+            color: #a0b4ff;
+            border-color: rgba(144, 168, 255, 0.32);
+        }
+
+        .project-role {
+            font-size: 0.84rem;
+            color: var(--gray-color);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .project-role i {
+            color: var(--accent-color);
+        }
+
+        .project-status {
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        .project-status--live {
+            color: #10b981;
+        }
+
+        .project-status--demo {
+            color: #f59e0b;
         }
 
         .project-links {
             display: flex;
-            gap: 0.75rem;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-top: auto;
         }
 
         .project-links .btn {
-            padding: 0.55rem 1.2rem;
+            padding: 8px 16px;
             border-radius: 50px;
+            font-family: var(--font-heading);
             font-weight: 600;
             font-size: 0.85rem;
             transition: var(--transition);
             flex: 1;
-            text-align: center;
+            min-width: 110px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            text-decoration: none;
         }
 
-        .project-links .btn-primary {
-            background: var(--gradient-primary);
+        .btn-success {
+            background-color: var(--success-teal);
             border: none;
-            color: white;
+            color: #ffffff;
         }
 
-        .project-links .btn-primary:hover {
+        .btn-success:hover {
+            background-color: var(--success-teal-hover);
+            color: #ffffff;
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(67,97,238,0.35);
-            color: white;
         }
 
-        /* Dark mode cards */
-        body.dark-mode .project-card {
-            background: #1e1e2e;
-            border-color: #333;
+        .btn-repo-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
         }
 
-        body.dark-mode .project-content h3 { color: #a0b4ff; }
-        body.dark-mode .project-content p  { color: #ccc; }
-
-        body.dark-mode .tech-tag {
-            background: rgba(67,97,238,0.2);
-            color: #a0b4ff;
-            border-color: rgba(67,97,238,0.3);
+        .btn-repo-outline:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            transform: translateY(-2px);
         }
 
-        /* ============ SECCIÓN VOLVER ============ */
+        body.dark-mode .btn-repo-outline {
+            border-color: #90a8ff;
+            color: #90a8ff;
+        }
+
+        body.dark-mode .btn-repo-outline:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        /* ============ BACK CTA ============ */
         .back-section {
             background: linear-gradient(135deg, #0f0c29, #302b63);
-            padding: 4rem 0;
+            padding: 56px 0;
             text-align: center;
-            color: white;
+            color: #ffffff;
         }
 
-        .back-section h3 { font-size: 1.8rem; margin-bottom: 1rem; }
-        .back-section p  { color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+        .back-section h3 {
+            font-size: 1.75rem;
+            margin-bottom: 10px;
+        }
+
+        .back-section p {
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 26px;
+        }
+
+        .back-cta-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
 
         .btn-back-home {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0.9rem 2rem;
-            background: rgba(255,255,255,0.12);
-            border: 2px solid rgba(255,255,255,0.4);
-            color: white;
+            gap: 8px;
+            padding: 12px 26px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
             border-radius: 50px;
             font-family: var(--font-heading);
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             text-decoration: none;
             transition: var(--transition);
-            margin-right: 0.75rem;
-            margin-bottom: 0.5rem;
         }
 
         .btn-back-home:hover {
-            background: white;
+            background: #ffffff;
             color: var(--primary-color);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
 
         .btn-contact {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0.9rem 2rem;
+            gap: 8px;
+            padding: 12px 26px;
             background: var(--gradient-accent);
-            border: none;
-            color: white;
+            color: #ffffff;
             border-radius: 50px;
             font-family: var(--font-heading);
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             text-decoration: none;
             transition: var(--transition);
-            margin-bottom: 0.5rem;
         }
 
         .btn-contact:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(247,37,133,0.4);
-            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(247, 37, 133, 0.38);
+            color: #ffffff;
         }
 
         /* ============ FOOTER ============ */
         .portfolio-footer {
             background: var(--gradient-primary);
-            color: white;
-            padding: 2.5rem 0;
+            color: #ffffff;
+            padding: 36px 0;
             text-align: center;
         }
 
@@ -488,11 +601,12 @@
         }
 
         .footer-social a {
-            width: 42px; height: 42px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -511,37 +625,45 @@
             color: #ffd166;
             font-weight: 700;
             text-decoration: none;
+            white-space: nowrap;
         }
 
         .footer-cta-link:hover {
-            color: white;
+            color: #ffffff;
             text-decoration: underline;
         }
 
         .copyright {
             font-size: 0.9rem;
-            opacity: 0.75;
-            margin-top: 10px;
+            opacity: 0.8;
+            margin-top: 8px;
+            margin-bottom: 0;
         }
 
         /* ============ RESPONSIVE ============ */
-        @media (max-width: 992px) {
-            .portfolio-hero h1 { font-size: 2.2rem; }
+        @media (max-width: 1100px) {
+            .projects-bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 768px) {
-            .portfolio-hero { padding: 4rem 0 2.5rem; }
-            .portfolio-hero h1 { font-size: 1.9rem; }
-            .hero-stats { flex-direction: column; align-items: center; }
-            .stat-item { width: 80%; max-width: 250px; }
-            .project-image { height: 200px; }
-            .project-links { flex-direction: column; }
-            .btn-back-home, .btn-contact { width: 100%; justify-content: center; margin-right: 0; }
-        }
+            .portfolio-hero {
+                padding: 48px 0 40px;
+            }
 
-        @media (max-width: 576px) {
-            .portfolio-hero h1 { font-size: 1.6rem; }
-            .project-content { padding: 1.2rem; }
+            .hero-metrics-bar {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+            }
+
+            .projects-bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-nav-home span {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -550,15 +672,16 @@
         <div class="container">
             <div class="d-flex justify-content-between align-items-center">
                 <a href="index.html" class="nav-brand">
-                    <img src="img/joatech-logo.png" alt="Joa Tech" style="height: 32px; width: auto; margin-right: 10px; object-fit: contain;">
-                    Joa Tech
+                    <img src="img/joatech-logo.png" alt="Joa Tech">
+                    <span>Joa Tech</span>
                 </a>
-                <div class="d-flex align-items-center">
-                    <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" title="Cambiar tema" aria-label="Cambiar tema">
                         <i class="fas fa-moon" id="themeIcon"></i>
                     </button>
-                    <a href="index.html" class="btn-nav-home ms-3">
-                        <i class="fas fa-arrow-left"></i>Volver al Inicio
+                    <a href="index.html" class="btn-nav-home">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Volver al Inicio</span>
                     </a>
                 </div>
             </div>
@@ -567,245 +690,328 @@
 
     <section class="portfolio-hero">
         <div class="hero-pattern"></div>
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <h1 class="display-3 fw-bold">Mi Portafolio de Proyectos</h1>
-                    <p class="lead">Una colección completa de mis trabajos en desarrollo web, desde aplicaciones interactivas hasta sitios web profesionales. Cada proyecto representa un desafío superado y una solución implementada.</p>
-                    
-                    <div class="hero-stats">
-                        <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
-                            <span class="stat-number">7</span>
-                            <span class="stat-label">Proyectos</span>
-                        </div>
-                        <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
-                            <span class="stat-number">2+</span>
-                            <span class="stat-label">Años en Desarrollo</span>
-                        </div>
-                        <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
-                            <span class="stat-number">3</span>
-                            <span class="stat-label">Sistemas en Producción</span>
-                        </div>
-                    </div>
+        <div class="container position-relative">
+            <div class="hero-pill" data-aos="fade-down">
+                <span class="hero-pill-dot"></span>
+                <span>Catálogo Técnico · Proyectos Verificados</span>
+            </div>
+            <h1 data-aos="fade-up">Portafolio de Proyectos</h1>
+            <p class="lead" data-aos="fade-up" data-aos-delay="100">
+                Selección curada de desarrollos reales publicados: plataformas comerciales en producción, herramientas SaaS, automatización con Python, ingeniería de escritorio e interfaces web interactivas.
+            </p>
+
+            <div class="hero-metrics-bar" data-aos="fade-up" data-aos-delay="160">
+                <div class="hero-metric-box">
+                    <span class="hero-metric-num">9</span>
+                    <span class="hero-metric-label">Proyectos Públicos</span>
+                </div>
+                <div class="hero-metric-box">
+                    <span class="hero-metric-num">5</span>
+                    <span class="hero-metric-label">Demos y Sitios En Vivo</span>
+                </div>
+                <div class="hero-metric-box">
+                    <span class="hero-metric-num">3</span>
+                    <span class="hero-metric-label">Áreas Técnicas</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="filter-section" data-aos="fade-up">
-    <div class="filter-tags">
-        <button class="filter-tag active" data-filter="all">Todos</button>
-        <button class="filter-tag" data-filter="software">Software & Apps</button>
-        <button class="filter-tag" data-filter="frontend">Frontend & Landings</button>
-        <button class="filter-tag" data-filter="juego">Juegos</button>
+    <div class="catalog-controls" data-aos="fade-up">
+        <div class="container">
+            <div class="filter-tags" role="tablist" aria-label="Filtrar proyectos por categoría">
+                <button class="filter-tag active" data-filter="all">
+                    Todos <span class="filter-count">9</span>
+                </button>
+                <button class="filter-tag" data-filter="saas">
+                    Full Stack &amp; SaaS <span class="filter-count">3</span>
+                </button>
+                <button class="filter-tag" data-filter="sistemas">
+                    IA, Automatización &amp; Sistemas <span class="filter-count">3</span>
+                </button>
+                <button class="filter-tag" data-filter="frontend">
+                    Frontend &amp; Juegos <span class="filter-count">3</span>
+                </button>
+            </div>
+        </div>
     </div>
-</div>
 
-<section class="projects-section">
-    <div class="container">
-        <div class="projects-grid">
-            <div class="row g-4">
+    <section class="projects-section">
+        <div class="container">
+            <div class="projects-bento-grid" id="projectsGrid">
 
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-filter="software">
-                    <div class="project-card hover-grow">
+                <!-- 1. Aaron In Rio -->
+                <div class="project-item-wrap" data-category="saas" data-aos="fade-up">
+                    <article class="project-card">
                         <div class="project-image">
-                            <img src="img/aaroninrio.jpg" alt="Aaron In Rio">
+                            <span class="project-badge">Producción</span>
+                            <img src="img/aaroninrio.jpg" alt="Aaron In Rio — Plataforma de turismo en Río de Janeiro">
                         </div>
                         <div class="project-content">
                             <h3>Aaron In Rio</h3>
-                            <p>Plataforma de turismo con sistema de reservas y gestión de tours. Producto real en producción.</p>
+                            <p>Plataforma comercial de turismo para reservas de alojamiento y tours en Río de Janeiro. Desarrollada para cliente real, activa en producción.</p>
                             <div class="project-tech">
-                                <span class="tech-tag">PHP</span>
-                                <span class="tech-tag">MySQL</span>
-                                <span class="tech-tag">Full Stack</span>
+                                <span class="tech-chip">PHP</span>
+                                <span class="tech-chip">MySQL</span>
+                                <span class="tech-chip">JavaScript</span>
+                                <span class="tech-chip">Bootstrap</span>
                             </div>
                             <div class="project-role">
-                                <i class="fas fa-user-tie me-1"></i> Rol: <strong>Full Stack</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● Live</span>
+                                <i class="fas fa-user-tie me-1"></i> Rol: <strong>Full Stack</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● En Producción</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://aaroninrio.com/" target="_blank" class="btn btn-primary"><i class="fas fa-eye me-1"></i>Ver</a>
+                                <a href="https://aaroninrio.com/" target="_blank" class="btn btn-success">
+                                    <i class="fas fa-external-link-alt"></i>Ver Sitio
+                                </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
 
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100" data-filter="software">
-                    <div class="project-card hover-grow">
+                <!-- 2. eVidensTalk Enterprise -->
+                <div class="project-item-wrap" data-category="saas" data-aos="fade-up" data-aos-delay="80">
+                    <article class="project-card">
                         <div class="project-image">
-                            <img src="img/evidentstalk.png" alt="eVidensTalk">
+                            <span class="project-badge">Desktop &amp; Web</span>
+                            <img src="img/evidentstalk.png" alt="eVidensTalk Enterprise — Suite forense documental">
                         </div>
                         <div class="project-content">
-                            <h3>eVidensTalk</h3>
-                            <p>Suite forense digital para análisis y transcripción de evidencia en WhatsApp. SaaS con Next.js.</p>
+                            <h3>eVidensTalk Enterprise</h3>
+                            <p>Suite de análisis e indexación documental full-text con verificación de integridad SHA-256, transcripción offline y reportes PDF.</p>
                             <div class="project-tech">
-                                <span class="tech-tag">Next.js</span>
-                                <span class="tech-tag">TypeScript</span>
-                                <span class="tech-tag">SaaS</span>
+                                <span class="tech-chip">React</span>
+                                <span class="tech-chip">TypeScript</span>
+                                <span class="tech-chip">Electron</span>
+                                <span class="tech-chip">SQLite FTS5</span>
                             </div>
                             <div class="project-role">
-                                <i class="fas fa-user-tie me-1"></i> Rol: <strong>Full Stack</strong> &nbsp;·&nbsp; <span class="project-status project-status--demo">◎ Beta</span>
+                                <i class="fas fa-user-tie me-1"></i> Rol: <strong>Full Stack</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● En Vivo</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://evidenstalk.vercel.app/" target="_blank" class="btn btn-primary"><i class="fas fa-eye me-1"></i>Ver</a>
+                                <a href="https://evidenstalk.vercel.app/" target="_blank" class="btn btn-success">
+                                    <i class="fas fa-eye"></i>Demo
+                                </a>
+                                <a href="https://github.com/joak1267/evidenstalk-enterprise" target="_blank" class="btn btn-repo-outline">
+                                    <i class="fab fa-github"></i>Repo
+                                </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
 
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200" data-filter="frontend">
-                    <div class="project-card hover-grow">
+                <!-- 3. CYBERCHECK -->
+                <div class="project-item-wrap" data-category="saas" data-aos="fade-up" data-aos-delay="140">
+                    <article class="project-card">
                         <div class="project-image">
-                            <img src="img/nike-store.jpg" alt="Nike Store">
+                            <span class="project-badge">AppSec SaaS</span>
+                            <img src="img/cybercheck-ui.jpg" alt="CYBERCHECK — Plataforma SaaS de ciberseguridad defensiva">
+                        </div>
+                        <div class="project-content">
+                            <h3>CYBERCHECK</h3>
+                            <p>Plataforma SaaS multi-tenant de ciberseguridad defensiva para PyMEs con Security Score auditable, escáner de postura y análisis de phishing.</p>
+                            <div class="project-tech">
+                                <span class="tech-chip">Next.js</span>
+                                <span class="tech-chip">TypeScript</span>
+                                <span class="tech-chip">Prisma</span>
+                                <span class="tech-chip">Docker</span>
+                            </div>
+                            <div class="project-role">
+                                <i class="fas fa-shield-alt me-1"></i> Rol: <strong>Full Stack &amp; AppSec</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● En Vivo</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://cybercheck-two.vercel.app/" target="_blank" class="btn btn-success">
+                                    <i class="fas fa-eye"></i>Demo
+                                </a>
+                                <a href="https://github.com/joak1267/cybercheck" target="_blank" class="btn btn-repo-outline">
+                                    <i class="fab fa-github"></i>Repo
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. Vantix AI -->
+                <div class="project-item-wrap" data-category="sistemas" data-aos="fade-up">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <span class="project-badge">IA Híbrida</span>
+                            <img src="img/vantix-ai.jpg" alt="Vantix AI — Plataforma multi-tenant de soporte con IA">
+                        </div>
+                        <div class="project-content">
+                            <h3>Vantix AI</h3>
+                            <p>Monorepo full stack de soporte técnico automatizado con memoria de tickets, guardrail anti-Prompt Injection y fallback híbrido Gemini → Ollama.</p>
+                            <div class="project-tech">
+                                <span class="tech-chip">NestJS</span>
+                                <span class="tech-chip">Next.js</span>
+                                <span class="tech-chip">PostgreSQL</span>
+                                <span class="tech-chip">Docker</span>
+                            </div>
+                            <div class="project-role">
+                                <i class="fas fa-brain me-1"></i> Rol: <strong>Backend &amp; AI</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● Open Source</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/joak1267/vantix-ai" target="_blank" class="btn btn-repo-outline">
+                                    <i class="fab fa-github"></i>Ver Código
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 5. Scrap Web System -->
+                <div class="project-item-wrap" data-category="sistemas" data-aos="fade-up" data-aos-delay="80">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <span class="project-badge">Automatización</span>
+                            <img src="img/scrap-web-system.jpg" alt="Scrap Web System — Prospección automatizada B2B">
+                        </div>
+                        <div class="project-content">
+                            <h3>Scrap Web System</h3>
+                            <p>Aplicación de escritorio y motor Python para prospección en Google Maps, detección de comercios sin web y exportación estructurada en XLSX/CSV.</p>
+                            <div class="project-tech">
+                                <span class="tech-chip">Python</span>
+                                <span class="tech-chip">Electron</span>
+                                <span class="tech-chip">JavaScript</span>
+                                <span class="tech-chip">Scraping</span>
+                            </div>
+                            <div class="project-role">
+                                <i class="fas fa-spider me-1"></i> Rol: <strong>Desktop &amp; Automation</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● Open Source</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/joak1267/Scrap-Web-System" target="_blank" class="btn btn-repo-outline">
+                                    <i class="fab fa-github"></i>Ver Código
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 6. GameStick Studio -->
+                <div class="project-item-wrap" data-category="sistemas" data-aos="fade-up" data-aos-delay="140">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <span class="project-badge">Systems Eng</span>
+                            <img src="img/gamestick-studio.jpg" alt="GameStick Studio — Analizador de firmware y grabador MicroSD">
+                        </div>
+                        <div class="project-content">
+                            <h3>GameStick Studio</h3>
+                            <p>Analizador binario de particiones MBR/GPT y grabador raw de bajo nivel con Win32 I/O, streaming comprimido y verificación SHA-256 en 1 pasada.</p>
+                            <div class="project-tech">
+                                <span class="tech-chip">Python</span>
+                                <span class="tech-chip">Win32 Raw I/O</span>
+                                <span class="tech-chip">SHA-256</span>
+                                <span class="tech-chip">MBR / GPT</span>
+                            </div>
+                            <div class="project-role">
+                                <i class="fas fa-microchip me-1"></i> Rol: <strong>Systems Engineering</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● Open Source</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/joak1267/GameStick-Studio" target="_blank" class="btn btn-repo-outline">
+                                    <i class="fab fa-github"></i>Ver Código
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 7. JoaTech Studio Web -->
+                <div class="project-item-wrap" data-category="frontend" data-aos="fade-up">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <span class="project-badge">Web Studio</span>
+                            <img src="img/joatech-web.jpg" alt="JoaTech Desarrollo Web — Plataforma de servicios digitales">
+                        </div>
+                        <div class="project-content">
+                            <h3>JoaTech Studio Web</h3>
+                            <p>Sitio web de agencia de desarrollo digital con animaciones interactivas en Framer Motion, Three.js y validación tipada de formularios.</p>
+                            <div class="project-tech">
+                                <span class="tech-chip">Next.js 16</span>
+                                <span class="tech-chip">React 19</span>
+                                <span class="tech-chip">Three.js</span>
+                                <span class="tech-chip">Tailwind</span>
+                            </div>
+                            <div class="project-role">
+                                <i class="fas fa-laptop-code me-1"></i> Rol: <strong>Frontend</strong> &nbsp;·&nbsp; <span class="project-status project-status--live">● Open Source</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/joak1267/JoaTech-Desarrollo-Web" target="_blank" class="btn btn-repo-outline">
+                                    <i class="fab fa-github"></i>Ver Código
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 8. World Grand Prix -->
+                <div class="project-item-wrap" data-category="frontend" data-aos="fade-up" data-aos-delay="80">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <span class="project-badge">Web Game</span>
+                            <img src="img/grupo_autos.png" alt="World Grand Prix — Simulador de carreras en navegador">
+                        </div>
+                        <div class="project-content">
+                            <h3>World Grand Prix</h3>
+                            <p>Simulador de carreras para escritorio con físicas de terreno dinámicas, rivales con IA de rebufo y sistema de campeonato persistente.</p>
+                            <div class="project-tech">
+                                <span class="tech-chip">Next.js</span>
+                                <span class="tech-chip">Phaser 3</span>
+                                <span class="tech-chip">Zustand</span>
+                                <span class="tech-chip">TypeScript</span>
+                            </div>
+                            <div class="project-role">
+                                <i class="fas fa-gamepad me-1"></i> Rol: <strong>Game &amp; Frontend</strong> &nbsp;·&nbsp; <span class="project-status project-status--demo">◎ Demo PC</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://cars-2-smoky.vercel.app/" target="_blank" class="btn btn-success">
+                                    <i class="fas fa-play"></i>Jugar Ahora
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 9. Nike Store UI -->
+                <div class="project-item-wrap" data-category="frontend" data-aos="fade-up" data-aos-delay="140">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <span class="project-badge">E-Commerce UI</span>
+                            <img src="img/nike-store.jpg" alt="Nike Store UI — Interfaz e-commerce responsive">
                         </div>
                         <div class="project-content">
                             <h3>Nike Store UI</h3>
-                            <p>Interfaz moderna de e-commerce con catálogo interactivo y diseño responsive de alto impacto.</p>
+                            <p>Concepto visual de tienda online deportiva con catálogo dinámico interactivo, selector de variantes y maquetación responsive limpia.</p>
                             <div class="project-tech">
-                                <span class="tech-tag">HTML5</span>
-                                <span class="tech-tag">CSS3</span>
-                                <span class="tech-tag">JS</span>
+                                <span class="tech-chip">HTML5</span>
+                                <span class="tech-chip">CSS3</span>
+                                <span class="tech-chip">JavaScript</span>
                             </div>
                             <div class="project-role">
                                 <i class="fas fa-laptop-code me-1"></i> Rol: <strong>Frontend</strong> &nbsp;·&nbsp; <span class="project-status project-status--demo">◎ Demo</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://nike-store-three-alpha.vercel.app/" target="_blank" class="btn btn-primary"><i class="fas fa-eye me-1"></i>Ver</a>
+                                <a href="https://nike-store-three-alpha.vercel.app/" target="_blank" class="btn btn-success">
+                                    <i class="fas fa-eye"></i>Ver Demo
+                                </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
-
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300" data-filter="frontend">
-                    <div class="project-card hover-grow">
-                        <div class="project-image">
-                            <img src="img/gymimg.jpg" alt="S&C Fitness Gym">
-                        </div>
-                        <div class="project-content">
-                            <h3>S&C Fitness Gym</h3>
-                            <p>Landing page optimizada para conversión con horarios, clases y contacto.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Bootstrap</span>
-                                <span class="tech-tag">SEO</span>
-                            </div>
-                            <div class="project-role">
-                                <i class="fas fa-laptop-code me-1"></i> Rol: <strong>Frontend</strong> &nbsp;·&nbsp; <span class="project-status project-status--demo">◎ Demo</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://joak1267.github.io/SycGimFitnnes/" target="_blank" class="btn btn-primary"><i class="fas fa-eye me-1"></i>Ver</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400" data-filter="frontend">
-                    <div class="project-card hover-grow">
-                        <div class="project-image">
-                            <img src="img/reinavilla.jpg" alt="La Reina de Villa Luro">
-                        </div>
-                        <div class="project-content">
-                            <h3>La Reina de Villa Luro</h3>
-                            <p>Sitio institucional para fábrica de pastas, destacando tradición y productos.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">HTML5</span>
-                                <span class="tech-tag">Branding</span>
-                            </div>
-                            <div class="project-role">
-                                <i class="fas fa-laptop-code me-1"></i> Rol: <strong>Frontend</strong> &nbsp;·&nbsp; <span class="project-status project-status--demo">◎ Demo</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://joak1267.github.io/reinavillaluroV2.com/" target="_blank" class="btn btn-primary"><i class="fas fa-eye me-1"></i>Ver</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="500" data-filter="frontend">
-                    <div class="project-card hover-grow">
-                        <div class="project-image">
-                            <img src="img/ilritorno.jpg" alt="Il Ritorno Pizzería">
-                        </div>
-                        <div class="project-content">
-                            <h3>Il Ritorno Pizzería</h3>
-                            <p>Web gastronómica con integración de mapas y menú digital.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Responsive</span>
-                                <span class="tech-tag">UI Design</span>
-                            </div>
-                            <div class="project-role">
-                                <i class="fas fa-laptop-code me-1"></i> Rol: <strong>Frontend</strong> &nbsp;·&nbsp; <span class="project-status project-status--demo">◎ Demo</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://joak1267.github.io/Il-Ritorno/" target="_blank" class="btn btn-primary"><i class="fas fa-eye me-1"></i>Ver</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="600" data-filter="juego">
-                    <div class="project-card hover-grow">
-                        <div class="project-image">
-                            <img src="img/Snakegame.jpg" alt="Snake Neo-Game">
-                        </div>
-                        <div class="project-content">
-                            <h3>Snake Neo-Game</h3>
-                            <p>Reinvención del clásico Snake con lógica avanzada, niveles y puntajes.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Java/JS</span>
-                                <span class="tech-tag">Game Logic</span>
-                            </div>
-                            <div class="project-role">
-                                <i class="fas fa-gamepad me-1"></i> Rol: <strong>Game Dev</strong> &nbsp;·&nbsp; <span class="project-status project-status--demo">◎ Demo</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://joak1267.github.io/Snake-Neo-Game/" target="_blank" class="btn btn-primary"><i class="fas fa-eye me-1"></i>Ver</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="700" data-filter="juego">
-    <div class="project-card hover-grow">
-        <div class="project-image">
-            <img src="img/grupo_autos.png" alt="World Grand Prix - Racing Engine">
-        </div>
-        <div class="project-content">
-            <h3>World Grand Prix</h3>
-            <p>Simulador de carreras con físicas de terreno dinámicas, IA avanzada con rebufo y sistema de campeonato persistente.</p>
-            <div class="project-tech">
-                <span class="tech-tag">Next.js</span>
-                <span class="tech-tag">Phaser 3</span>
-                <span class="tech-tag">Zustand</span>
-                <span class="tech-tag">TypeScript</span>
-            </div>
-            <div class="project-role">
-                <i class="fas fa-desktop me-1"></i> <strong>Solo jugable en PC</strong> &nbsp;·&nbsp; 
-                <span class="project-status project-status--demo">◎ Live Demo</span>
-            </div>
-            <div class="project-links">
-                <a href="https://cars-2-smoky.vercel.app/" target="_blank" class="btn btn-primary">
-                    <i class="fas fa-play me-1"></i>Jugar ahora
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
 
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <section class="back-section">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-7 text-center">
-                    <h3 class="mb-3" data-aos="fade-up">¿Interesado en trabajar juntos?</h3>
-                    <p class="mb-4" data-aos="fade-up" data-aos-delay="100">Estoy disponible para proyectos freelance y posiciones junior. Respondés en menos de 24hs.</p>
-                    <div data-aos="fade-up" data-aos-delay="200">
+                    <h3 data-aos="fade-up">¿Interesado en trabajar juntos?</h3>
+                    <p data-aos="fade-up" data-aos-delay="100">Disponible para proyectos freelance y oportunidades Jr. Respuesta rápida por mail, WhatsApp o LinkedIn.</p>
+                    <div class="back-cta-actions" data-aos="fade-up" data-aos-delay="180">
                         <a href="index.html" class="btn-back-home">
                             <i class="fas fa-arrow-left"></i>Volver al Inicio
                         </a>
-                        <a href="mailto:joaquingil.dev@gmail.com" class="btn-contact">
+                        <a href="index.html#contact" class="btn-contact">
                             <i class="fas fa-envelope"></i>Contactar
                         </a>
                     </div>
@@ -835,15 +1041,14 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 800, once: true, offset: 100 });
+        AOS.init({ duration: 650, once: true, offset: 40 });
 
-        // Modo oscuro — sincronizado con el sitio principal
+        // Modo oscuro sincronizado con index.html
         const themeToggle = document.getElementById('themeToggle');
-        const themeIcon   = document.getElementById('themeIcon');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-        const savedTheme  = localStorage.getItem('theme');
+        const themeIcon = document.getElementById('themeIcon');
+        const savedTheme = localStorage.getItem('theme');
 
-        if (savedTheme === 'dark' || (!savedTheme && prefersDark.matches)) {
+        if (savedTheme === 'dark') {
             document.body.classList.add('dark-mode');
             themeIcon.classList.replace('fa-moon', 'fa-sun');
         }
@@ -855,28 +1060,25 @@
             themeIcon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
         });
 
-        // Filtrado de proyectos
+        // Filtrado de proyectos sin saltos ni tarjetas vacías
         document.querySelectorAll('.filter-tag').forEach(button => {
             button.addEventListener('click', function() {
                 document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
 
                 const filter = this.getAttribute('data-filter');
-
-                document.querySelectorAll('[data-filter]').forEach(project => {
-                    if (project.classList.contains('filter-tag')) return;
-                    const match = filter === 'all' || project.getAttribute('data-filter') === filter;
-
-                    project.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                document.querySelectorAll('.project-item-wrap').forEach(item => {
+                    const match = filter === 'all' || item.getAttribute('data-category') === filter;
                     if (match) {
-                        project.style.display = '';
-                        setTimeout(() => { project.style.opacity = '1'; project.style.transform = 'translateY(0)'; }, 20);
+                        item.classList.remove('is-hidden');
                     } else {
-                        project.style.opacity = '0';
-                        project.style.transform = 'translateY(15px)';
-                        setTimeout(() => { project.style.display = 'none'; }, 320);
+                        item.classList.add('is-hidden');
                     }
                 });
+
+                if (typeof AOS !== 'undefined') {
+                    AOS.refresh();
+                }
             });
         });
     </script>
