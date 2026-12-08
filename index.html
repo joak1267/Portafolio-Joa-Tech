@@ -42,7 +42,7 @@
     <link rel="icon" href="./img/icons8-computer-60.ico">
     
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style-final.css?v=20261207">
+    <link rel="stylesheet" href="style-final.css?v=20261208">
     
     <!-- EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -123,26 +123,20 @@
     <!-- Hero Section Dinámica -->
     <section id="inicio" class="inicio-section">
         <div class="particles-container" id="particles-js"></div>
-        <div class="container">
-            <div class="row align-items-center">
-                <!-- Imagen de perfil -->
-                <div class="col-lg-6 order-lg-2 text-center mb-5 mb-lg-0">
+        <div class="container hero-container">
+            <div class="row align-items-center hero-row">
+                <!-- Imagen de perfil sin fondo abarcando todo el lateral derecho -->
+                <div class="col-lg-6 order-lg-2 hero-portrait-col">
                     <div class="profile-container">
                         <div class="profile-cutout-stage" tabindex="0" aria-label="Joaquín Gil — Desarrollador Full Stack">
                             <div class="profile-cutout-glow"></div>
                             <img src="img/joaquin-cutout.png" alt="Joaquín Gil — Full Stack Developer" class="profile-cutout-img">
                         </div>
-                        <div class="profile-tech-stack">
-                            <span>React</span>
-                            <span>TypeScript</span>
-                            <span>Node.js</span>
-                            <span>Python</span>
-                        </div>
                     </div>
                 </div>
 
                 <!-- Texto del hero -->
-                <div class="col-lg-6 order-lg-1">
+                <div class="col-lg-6 order-lg-1 hero-text-col">
                     <p class="greeting animate__animated animate__fadeInUp">
                         <span class="wave">👋</span> ¡Hola! Soy
                     </p>
@@ -156,7 +150,7 @@
                         <span class="dynamic-text">
                             <span class="text-item active">Desarrollador Web Full Stack</span>
                             <span class="text-item">Técnico en Computación</span>
-                            <span class="text-item">Automatización & Sistemas</span>
+                            <span class="text-item">Automatización &amp; Sistemas</span>
                         </span>
                     </h2>
                     <p class="intro-text animate__animated animate__fadeInUp">
@@ -175,7 +169,12 @@
                             <i class="fas fa-envelope me-2"></i>Contactar
                         </a>
                     </div>
-                    
+                    <div class="profile-tech-stack animate__animated animate__fadeInUp">
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>Node.js</span>
+                        <span>Python</span>
+                    </div>
                 </div><!-- fin col texto -->
             </div><!-- fin row -->
         </div><!-- fin container -->
@@ -827,21 +826,8 @@
                 });
             }
             
-            // 3. Texto dinámico en hero
-            const textItems = document.querySelectorAll('.text-item');
-            let currentIndex = 0;
-            
-            function rotateText() {
-                if (textItems.length > 0) {
-                    textItems[currentIndex].classList.remove('active');
-                    currentIndex = (currentIndex + 1) % textItems.length;
-                    textItems[currentIndex].classList.add('active');
-                }
-            }
-            
-            if (textItems.length > 0) {
-                setInterval(rotateText, 3000);
-            }
+            // 3. Texto dinámico en hero controlado por animación CSS (@keyframes slide)
+            // Todos los ítems permanecen visibles (opacity: 1) para evitar parpadeos en blanco.
             
             // 4. Efecto de escritura para el nombre
             const typedName = document.querySelector('.typed-name');
