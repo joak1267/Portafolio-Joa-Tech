@@ -441,17 +441,18 @@ section {
 .profile-tech-stack {
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin-top: 30px;
+    gap: 10px;
+    margin-top: 24px;
     flex-wrap: wrap;
 }
 
 .profile-tech-stack span {
-    padding: 8px 20px;
+    padding: 7px 15px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 30px;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     transition: var(--transition);
@@ -465,8 +466,15 @@ section {
 
 .hero-actions {
     display: flex;
-    gap: 15px;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 30px;
+}
+
+.hero-actions .btn {
+    padding: 11px 22px;
+    font-size: 0.95rem;
+    white-space: nowrap;
 }
 
 .btn {
@@ -803,12 +811,12 @@ section {
 
 .dark-theme .email-link,
 .dark-theme .phone-link {
-    color: #8da9ff;
+    color: #90a8ff !important;
 }
 
 .dark-theme .email-link:hover,
 .dark-theme .phone-link:hover {
-    color: #ffd166;
+    color: #ffd166 !important;
 }
 
 .animated-stats {
