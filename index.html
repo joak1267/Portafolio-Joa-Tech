@@ -44,7 +44,7 @@
     <link rel="apple-touch-icon" href="img/joatech-favicon.png">
     
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style-final.css?v=20261211">
+    <link rel="stylesheet" href="style-final.css?v=20261212">
     
     <!-- EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -192,7 +192,7 @@
             <div class="row">
                 <div class="col-lg-8 mx-auto">
                     <p class="lead text-center" data-aos="fade-up" data-aos-delay="100">
-                        Soy Técnico en Computación/Programación egresado de la E.T. N°35 y desarrollador web full stack en Buenos Aires. 
+                        Soy Técnico en Computación egresado de la E.T. N°35 y desarrollador web full stack en Buenos Aires. 
                         Diseño y desarrollo sitios comerciales, sistemas de gestión interna y automatizaciones en Python con código claro, rendimiento real y foco en el usuario final.
                     </p>
                 </div>
@@ -260,98 +260,117 @@
     <section id="educacion" class="educacion-section">
         <div class="container">
             <h2 class="section-title" data-aos="fade-up">Educación</h2>
-            
-            <!-- Formación Universitaria en Curso -->
-            <div class="education-card hover-grow" data-aos="fade-right">
-                <div class="education-header">
-                    <div class="education-icon">
-                        <i class="fas fa-university"></i>
+
+            <!-- Grilla superior: Formación Académica (2 columnas simétricas) -->
+            <div class="education-grid">
+                <!-- UTN FRBA -->
+                <article class="education-card hover-grow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="education-top">
+                        <div class="education-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="education-meta">
+                            <span class="edu-pill edu-pill--active">En curso</span>
+                            <h3>UTN FRBA</h3>
+                            <p class="degree">Ingeniería en Sistemas de Información</p>
+                            <p class="date">Curso de Ingreso</p>
+                        </div>
                     </div>
-                    <div>
-                        <h3>Universidad Tecnológica Nacional (UTN FRBA)</h3>
-                        <p class="degree">Ingeniería en Sistemas de Información — Curso de Ingreso</p>
-                        <p class="date">En curso</p>
+                    <p class="education-desc">
+                        Preparación académica de ingreso orientada a matemática, lógica y fundamentos de ingeniería de software.
+                    </p>
+                </article>
+
+                <!-- Escuela Técnica N°35 -->
+                <article class="education-card hover-grow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="education-top">
+                        <div class="education-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="education-meta">
+                            <span class="edu-pill">2017 – 2024</span>
+                            <h3>Escuela Técnica N°35 Ing. Eduardo Latzina</h3>
+                            <p class="degree">Técnico en Computación</p>
+                            <p class="date">Título Secundario Técnico</p>
+                        </div>
                     </div>
-                </div>
-                <p>
-                    Preparación académica de ingreso orientada a matemática, lógica y fundamentos de ingeniería de software.
-                </p>
+                    <p class="education-desc">
+                        Formación técnica completa en programación, bases de datos relacionales, redes, hardware y arquitectura de computadoras.
+                    </p>
+                    <div class="education-actions">
+                        <button class="btn-certificate" data-bs-toggle="modal" data-bs-target="#certTecnicoModal">
+                            <i class="fas fa-award me-2"></i>Ver Diploma
+                        </button>
+                    </div>
+                </article>
             </div>
 
-            <!-- Técnico en Programación -->
-            <div class="education-card hover-grow" data-aos="fade-right">
-                <div class="education-header">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
+            <!-- Cursos y Certificaciones (grilla 2x2 ordenada) -->
+            <div class="education-card education-courses-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="courses-card-header">
                     <div>
-                        <h3>Escuela Técnica N°35 Ing. Eduardo Latzina</h3>
-                        <p class="degree">Técnico en Computación / Programación</p>
-                        <p class="date">2018 - 2024</p>
+                        <h3>Cursos y Certificaciones</h3>
+                        <p class="courses-card-subtitle">Formación complementaria en desarrollo web e idiomas</p>
                     </div>
+                    <span class="edu-pill">4 cursos</span>
                 </div>
-                <p>
-                    Formación técnica secundaria completa en algoritmos, desarrollo web, bases de datos relacionales, redes y arquitectura de computadoras.
-                </p>
-                <div class="education-actions">
-                    <button class="btn-certificate" data-bs-toggle="modal" data-bs-target="#certTecnicoModal">
-                        <i class="fas fa-certificate me-2"></i>Ver Detalle del Título
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Cursos y Certificaciones -->
-            <div class="education-card hover-grow" data-aos="fade-left">
-                <h3>Cursos y Certificaciones Complementarias</h3>
-                <div class="courses-list">
-                    <div class="course-item">
-                        <div class="course-icon">
-                            <i class="fas fa-certificate"></i>
+
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-card-main">
+                            <div class="course-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="course-details">
+                                <span class="course-name">Desarrollo Web 2</span>
+                                <span class="course-date">2024</span>
+                            </div>
                         </div>
-                        <div class="course-details">
-                            <span class="course-name">Desarrollo Web 1</span>
-                            <span class="course-date">2021</span>
-                        </div>
-                        <button class="btn-certificate" data-bs-toggle="modal" data-bs-target="#certWeb1Modal">
+                        <button class="btn-certificate btn-certificate-sm" data-bs-toggle="modal" data-bs-target="#certWeb2Modal">
                             Ver Certificado
                         </button>
                     </div>
-                    
-                    <div class="course-item">
-                        <div class="course-icon">
-                            <i class="fas fa-certificate"></i>
+
+                    <div class="course-card">
+                        <div class="course-card-main">
+                            <div class="course-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="course-details">
+                                <span class="course-name">Desarrollo Web 1</span>
+                                <span class="course-date">2021</span>
+                            </div>
                         </div>
-                        <div class="course-details">
-                            <span class="course-name">Desarrollo Web 2</span>
-                            <span class="course-date">2024</span>
-                        </div>
-                        <button class="btn-certificate" data-bs-toggle="modal" data-bs-target="#certWeb2Modal">
+                        <button class="btn-certificate btn-certificate-sm" data-bs-toggle="modal" data-bs-target="#certWeb1Modal">
                             Ver Certificado
                         </button>
                     </div>
-                    
-                    <div class="course-item">
-                        <div class="course-icon">
-                            <i class="fas fa-certificate"></i>
+
+                    <div class="course-card">
+                        <div class="course-card-main">
+                            <div class="course-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="course-details">
+                                <span class="course-name">Taller de Inglés · Nivel Intermedio</span>
+                                <span class="course-date">2020</span>
+                            </div>
                         </div>
-                        <div class="course-details">
-                            <span class="course-name">Taller de Inglés - Nivel Intermedio</span>
-                            <span class="course-date">2020</span>
-                        </div>
-                        <button class="btn-certificate" data-bs-toggle="modal" data-bs-target="#certInglesModal">
+                        <button class="btn-certificate btn-certificate-sm" data-bs-toggle="modal" data-bs-target="#certInglesModal">
                             Ver Certificado
                         </button>
                     </div>
-                    
-                    <div class="course-item">
-                        <div class="course-icon">
-                            <i class="fas fa-laptop-code"></i>
+
+                    <div class="course-card">
+                        <div class="course-card-main">
+                            <div class="course-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="course-details">
+                                <span class="course-name">Aprende Programando</span>
+                                <span class="course-date">2020 · Fundamentos Web</span>
+                            </div>
                         </div>
-                        <div class="course-details">
-                            <span class="course-name">Aprende Programando</span>
-                            <span class="course-date">2020</span>
-                        </div>
-                        <span class="course-badge-pill">Cursado presencial</span>
                     </div>
                 </div>
             </div>
@@ -695,17 +714,14 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        <i class="fas fa-graduation-cap me-2"></i>Título — Técnico en Programación
+                        <i class="fas fa-graduation-cap me-2"></i>Diploma — Técnico en Computación
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body text-center">
-                    <div id="titulo-fallback" style="padding: 36px 24px;">
-                        <i class="fas fa-graduation-cap" style="font-size:3rem; color: var(--primary-color); margin-bottom:15px; display:block;"></i>
-                        <h5 style="color: var(--primary-color); margin-bottom:8px;">Técnico en Computación / Programación</h5>
-                        <p>Escuela Técnica N°35 Ing. Eduardo Latzina · 2018–2024</p>
-                        <p style="font-size:0.9rem; margin-top:12px;">Título técnico secundario emitido en CABA. Analítico y copia digital disponibles a solicitud para procesos de selección.</p>
-                    </div>
+                    <img src="./img/titulo-tecnico.jpg"
+                         alt="Diploma Técnico en Computación — Escuela Técnica N°35 Ing. Eduardo Latzina"
+                         class="img-fluid certificate-image">
                 </div>
             </div>
         </div>
