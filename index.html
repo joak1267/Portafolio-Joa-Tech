@@ -44,7 +44,7 @@
     <link rel="apple-touch-icon" href="img/joatech-favicon.png">
     
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style-final.css?v=20261213">
+    <link rel="stylesheet" href="style-final.css?v=20261214">
     
     <!-- EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -382,138 +382,213 @@
         <div class="container">
             <h2 class="section-title" data-aos="fade-up">Experiencia <span class="highlight">Laboral</span></h2>
 
-            <!-- Experiencia destacada actual -->
-            <article class="experience-card experience-card--featured hover-grow" data-aos="fade-up" data-aos-delay="100">
-                <div class="experience-top">
-                    <div class="experience-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="experience-meta">
-                        <div class="experience-meta-head">
-                            <div>
-                                <span class="edu-pill edu-pill--active">2024 – Actualidad</span>
-                                <h3>Joa Tech — Proyectos Freelance</h3>
+            <div class="exp-timeline">
+                <!-- Hito 1 — Actualidad -->
+                <article class="exp-timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <span class="exp-timeline-dot exp-timeline-dot--active" aria-hidden="true"></span>
+                    <div class="experience-card">
+                        <div class="exp-timeline-header">
+                            <div class="exp-timeline-title-wrap">
+                                <div class="experience-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <h3>Joa Tech — Proyectos Freelance</h3>
+                                    <p class="position">Desarrollador Web Full Stack &amp; Soporte Técnico de Hardware</p>
+                                </div>
                             </div>
+                            <span class="edu-pill edu-pill--active">2024 – Actualidad</span>
                         </div>
-                        <p class="position">Desarrollador Web Full Stack &amp; Soporte Técnico de Hardware</p>
-                    </div>
-                </div>
-
-                <div class="experience-featured-body">
-                    <ul class="exp-list exp-list--cols">
-                        <li><i class="fas fa-check"></i><span>Desarrollo y puesta en producción de sitios comerciales y sistemas de gestión web (<em>Aaron In Rio</em>, herramientas internas y automatización en Python).</span></li>
-                        <li><i class="fas fa-check"></i><span>Integración de bases de datos SQL, APIs REST y scripts automatizados de relevamiento de datos.</span></li>
-                        <li><i class="fas fa-check"></i><span>Diagnóstico, reparación y mantenimiento de consolas retro, joysticks y optimización de almacenamiento/firmware (<em>GameStick Studio</em>).</span></li>
-                    </ul>
-                </div>
-
-                <div class="exp-tags">
-                    <span class="exp-tag">Full Stack Web</span>
-                    <span class="exp-tag">Python &amp; SQL</span>
-                    <span class="exp-tag">Hardware &amp; Consolas</span>
-                </div>
-            </article>
-
-            <!-- Grilla inferior: Experiencias previas (2 columnas simétricas) -->
-            <div class="experience-grid">
-                <article class="experience-card hover-grow" data-aos="fade-up" data-aos-delay="180">
-                    <div class="experience-top">
-                        <div class="experience-icon">
-                            <i class="fas fa-server"></i>
-                        </div>
-                        <div class="experience-meta">
-                            <span class="edu-pill">2023 – 2024</span>
-                            <h3>GFM Dispositivos</h3>
-                            <p class="position">Administrador Web &amp; Soporte Técnico</p>
-                        </div>
-                    </div>
-                    <ul class="exp-list">
-                        <li><i class="fas fa-check"></i><span>Administración del sitio web corporativo, catálogo de productos y mantenimiento continuo.</span></li>
-                        <li><i class="fas fa-check"></i><span>Soporte técnico directo a clientes sobre configuración y consultas de productos.</span></li>
-                        <li><i class="fas fa-check"></i><span>Revisión y control técnico de equipos previo a su entrega final.</span></li>
-                    </ul>
-                    <div class="exp-tags">
-                        <span class="exp-tag">Gestión Web</span>
-                        <span class="exp-tag">Soporte Técnico</span>
-                        <span class="exp-tag">Control QA</span>
+                        <ul class="exp-list">
+                            <li><i class="fas fa-check"></i><span>Desarrollo y puesta en producción de sitios comerciales y sistemas de gestión web (<em>Aaron In Rio</em>, herramientas internas y automatización en Python).</span></li>
+                            <li><i class="fas fa-check"></i><span>Integración de bases de datos SQL, APIs REST y scripts automatizados de relevamiento de datos.</span></li>
+                            <li><i class="fas fa-check"></i><span>Diagnóstico, reparación y mantenimiento de consolas retro, joysticks y optimización de almacenamiento/firmware (<em>GameStick Studio</em>).</span></li>
+                        </ul>
                     </div>
                 </article>
 
-                <article class="experience-card hover-grow" data-aos="fade-up" data-aos-delay="240">
-                    <div class="experience-top">
-                        <div class="experience-icon">
-                            <i class="fas fa-chart-line"></i>
+                <!-- Hito 2 -->
+                <article class="exp-timeline-item" data-aos="fade-up" data-aos-delay="180">
+                    <span class="exp-timeline-dot" aria-hidden="true"></span>
+                    <div class="experience-card">
+                        <div class="exp-timeline-header">
+                            <div class="exp-timeline-title-wrap">
+                                <div class="experience-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <div>
+                                    <h3>GFM Dispositivos</h3>
+                                    <p class="position">Administrador Web &amp; Soporte Técnico</p>
+                                </div>
+                            </div>
+                            <span class="edu-pill">2023 – 2024</span>
                         </div>
-                        <div class="experience-meta">
-                            <span class="edu-pill">2021 – 2023</span>
-                            <h3>Clan B Beauty Shop</h3>
-                            <p class="position">Marketing Digital &amp; Logística</p>
-                        </div>
+                        <ul class="exp-list">
+                            <li><i class="fas fa-check"></i><span>Administración del sitio web corporativo, catálogo de productos y mantenimiento continuo.</span></li>
+                            <li><i class="fas fa-check"></i><span>Soporte técnico directo a clientes sobre configuración y consultas de productos.</span></li>
+                            <li><i class="fas fa-check"></i><span>Revisión y control técnico de equipos previo a su entrega final.</span></li>
+                        </ul>
                     </div>
-                    <ul class="exp-list">
-                        <li><i class="fas fa-check"></i><span>Gestión diaria de redes sociales y canales digitales activos de la marca.</span></li>
-                        <li><i class="fas fa-check"></i><span>Creación de piezas visuales para campañas orientadas a visibilidad orgánica.</span></li>
-                        <li><i class="fas fa-check"></i><span>Coordinación operativa y seguimiento de entregas de pedidos en CABA.</span></li>
-                    </ul>
-                    <div class="exp-tags">
-                        <span class="exp-tag">Marketing Digital</span>
-                        <span class="exp-tag">Diseño Visual</span>
-                        <span class="exp-tag">Logística CABA</span>
+                </article>
+
+                <!-- Hito 3 -->
+                <article class="exp-timeline-item" data-aos="fade-up" data-aos-delay="240">
+                    <span class="exp-timeline-dot" aria-hidden="true"></span>
+                    <div class="experience-card">
+                        <div class="exp-timeline-header">
+                            <div class="exp-timeline-title-wrap">
+                                <div class="experience-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <h3>Clan B Beauty Shop</h3>
+                                    <p class="position">Marketing Digital &amp; Logística</p>
+                                </div>
+                            </div>
+                            <span class="edu-pill">2021 – 2023</span>
+                        </div>
+                        <ul class="exp-list">
+                            <li><i class="fas fa-check"></i><span>Gestión diaria de redes sociales y canales digitales activos de la marca.</span></li>
+                            <li><i class="fas fa-check"></i><span>Creación de piezas visuales para campañas orientadas a visibilidad orgánica.</span></li>
+                            <li><i class="fas fa-check"></i><span>Coordinación operativa y seguimiento de entregas de pedidos en CABA.</span></li>
+                        </ul>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- Habilidades Técnicas Dinámicas -->
+    <!-- Stack Tecnológico -->
     <section id="skills" class="skills-section">
         <div class="container">
-    <h2 class="section-title" data-aos="fade-up">Stack <span class="highlight">Tecnológico</span></h2>
-    
-    <div class="tools-grid mt-4" data-aos="fade-up">
-        <div class="tool-item hover-lift">
-            <i class="fab fa-html5" style="color: #E34F26;"></i>
-            <span>HTML5</span>
+            <h2 class="section-title" data-aos="fade-up">Stack <span class="highlight">Tecnológico</span></h2>
+
+            <div class="skills-categories-grid">
+                <!-- Categoría 1: Frontend -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-desktop"></i></div>
+                        <div>
+                            <h3>Frontend</h3>
+                            <p>Interfaces claras y adaptables</p>
+                        </div>
+                    </div>
+                    <div class="skill-items-list">
+                        <div class="skill-chip-item">
+                            <i class="fab fa-html5" style="color: #E34F26;"></i>
+                            <div>
+                                <span class="skill-chip-name">HTML5 &amp; CSS3</span>
+                                <span class="skill-chip-desc">Maquetado semántico y responsive</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fab fa-js-square" style="color: #F7DF1E;"></i>
+                            <div>
+                                <span class="skill-chip-name">JavaScript (ES6+)</span>
+                                <span class="skill-chip-desc">Lógica de UI y consumo de APIs</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <span class="ts-badge-icon ts-badge-icon--sm" aria-hidden="true">TS</span>
+                            <div>
+                                <span class="skill-chip-name">TypeScript</span>
+                                <span class="skill-chip-desc">Tipado estricto y mantenibilidad</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fab fa-react" style="color: #61DAFB;"></i>
+                            <div>
+                                <span class="skill-chip-name">React / Next.js</span>
+                                <span class="skill-chip-desc">Componentes y aplicaciones web</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría 2: Backend & Datos -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="180">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-server"></i></div>
+                        <div>
+                            <h3>Backend &amp; Datos</h3>
+                            <p>Lógica de negocio y persistencia</p>
+                        </div>
+                    </div>
+                    <div class="skill-items-list">
+                        <div class="skill-chip-item">
+                            <i class="fab fa-node-js" style="color: #339933;"></i>
+                            <div>
+                                <span class="skill-chip-name">Node.js</span>
+                                <span class="skill-chip-desc">APIs REST y servicios web</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fab fa-python" style="color: #3776AB;"></i>
+                            <div>
+                                <span class="skill-chip-name">Python / FastAPI</span>
+                                <span class="skill-chip-desc">Automatización y microservicios</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fab fa-php" style="color: #777BB4;"></i>
+                            <div>
+                                <span class="skill-chip-name">PHP</span>
+                                <span class="skill-chip-desc">Sistemas comerciales en producción</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fas fa-database" style="color: #38bdf8;"></i>
+                            <div>
+                                <span class="skill-chip-name">PostgreSQL / MySQL</span>
+                                <span class="skill-chip-desc">Modelado relacional y SQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría 3: Automatización & Entorno -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="240">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-tools"></i></div>
+                        <div>
+                            <h3>Automatización &amp; Entorno</h3>
+                            <p>Flujo de trabajo y despliegue</p>
+                        </div>
+                    </div>
+                    <div class="skill-items-list">
+                        <div class="skill-chip-item">
+                            <i class="fas fa-robot" style="color: #f472b6;"></i>
+                            <div>
+                                <span class="skill-chip-name">Playwright / Scraping</span>
+                                <span class="skill-chip-desc">Extracción y validación automatizada</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fab fa-bootstrap" style="color: #8b5cf6;"></i>
+                            <div>
+                                <span class="skill-chip-name">Bootstrap / Tailwind</span>
+                                <span class="skill-chip-desc">Diseño ágil y grillas limpias</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fab fa-git-alt" style="color: #F05032;"></i>
+                            <div>
+                                <span class="skill-chip-name">Git &amp; GitHub</span>
+                                <span class="skill-chip-desc">Versionado y deploy continuo</span>
+                            </div>
+                        </div>
+                        <div class="skill-chip-item">
+                            <i class="fab fa-docker" style="color: #2496ED;"></i>
+                            <div>
+                                <span class="skill-chip-name">Docker</span>
+                                <span class="skill-chip-desc">Contenedores y entornos aislados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="tool-item hover-lift">
-            <i class="fab fa-css3-alt" style="color: #1572B6;"></i>
-            <span>CSS3</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <i class="fab fa-js-square" style="color: #F7DF1E;"></i>
-            <span>JavaScript</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <span class="ts-badge-icon" aria-hidden="true">TS</span>
-            <span>TypeScript</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <i class="fab fa-react" style="color: #61DAFB;"></i>
-            <span>React / Next.js</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <i class="fab fa-node-js" style="color: #339933;"></i>
-            <span>Node.js</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <i class="fab fa-python" style="color: #3776AB;"></i>
-            <span>Python</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <i class="fas fa-database" style="color: #336791;"></i>
-            <span>PostgreSQL / SQL</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <i class="fab fa-php" style="color: #777BB4;"></i>
-            <span>PHP</span>
-        </div>
-        <div class="tool-item hover-lift">
-            <i class="fab fa-git-alt" style="color: #F05032;"></i>
-            <span>Git / GitHub</span>
-        </div>
-    </div><!-- fin tools-grid -->
-</div><!-- fin container -->
-</section><!-- fin #skills -->
+    </section>
 
 
     <!-- Portafolio de Proyectos Dinámico -->
@@ -1132,6 +1207,6 @@
         });
     </script>
 
-    <script src="dynamic-final.js"></script>
+    <script src="dynamic-final.js?v=20261214"></script>
 </body>
 </html>

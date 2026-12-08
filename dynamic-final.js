@@ -47,46 +47,18 @@ class PortfolioEffects {
     }
 
     setupHover3DEffects() {
-        // Efecto 3D en cards
-        const cards = document.querySelectorAll('.hover-grow');
-        
-        cards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateY = (x - centerX) / 25;
-                const rotateX = (centerY - y) / 25;
-                
-                card.style.transform = `
-                    perspective(1000px) 
-                    rotateX(${rotateX}deg) 
-                    rotateY(${rotateY}deg) 
-                    scale3d(1.05, 1.05, 1.05)
-                `;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-            });
-        });
-        
-        // Efecto de elevación
+        // Elevación sutil sin inclinación diagonal 3D en tarjetas
         const hoverLiftItems = document.querySelectorAll('.hover-lift');
         
         hoverLiftItems.forEach(item => {
             item.addEventListener('mouseenter', () => {
-                item.style.transform = 'translateY(-5px)';
+                item.style.transform = 'translateY(-4px)';
                 item.style.boxShadow = 'var(--shadow-lg)';
             });
             
             item.addEventListener('mouseleave', () => {
                 item.style.transform = 'translateY(0)';
-                item.style.boxShadow = 'var(--shadow-md)';
+                item.style.boxShadow = '';
             });
         });
     }
@@ -157,8 +129,12 @@ class PortfolioEffects {
         
         if (!value) {
             field.classList.remove('valid');
-            field.classList.add('invalid');
-            return false;
+            if (field.hasAttribute('required')) {
+                field.classList.add('invalid');
+                return false;
+            }
+            field.classList.remove('invalid');
+            return true;
         }
         
         if (field.type === 'email') {

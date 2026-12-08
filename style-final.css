@@ -1237,89 +1237,135 @@ section {
     font-size: 0.84rem;
 }
 
-/* Experiencia */
+/* Experiencia — Línea de tiempo cronológica */
 .experiencia-section {
     background-color: var(--light-color);
 }
 
-.experience-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+.exp-timeline {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: 44px;
+}
+
+.exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 26px;
+    bottom: 24px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary-color) 0%, var(--accent-color) 65%, rgba(247, 37, 133, 0.15) 100%);
+    border-radius: 2px;
+}
+
+.exp-timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.exp-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.exp-timeline-dot {
+    position: absolute;
+    left: -42px;
+    top: 28px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 0 0 5px var(--light-color);
+    z-index: 2;
+}
+
+.exp-timeline-dot--active {
+    border-color: #10b981;
+    background-color: #10b981;
+    box-shadow: 0 0 0 5px var(--light-color), 0 0 14px rgba(16, 185, 129, 0.55);
+}
+
+.dark-theme .exp-timeline-dot {
+    background-color: #2a2a2a;
+    box-shadow: 0 0 0 5px #121212;
+}
+
+.dark-theme .exp-timeline-dot--active {
+    background-color: #10b981;
+    box-shadow: 0 0 0 5px #121212, 0 0 16px rgba(16, 185, 129, 0.65);
 }
 
 .experience-card {
     background-color: var(--card-bg);
     border-radius: var(--border-radius-lg);
-    padding: 32px;
+    padding: 28px 32px;
     box-shadow: var(--shadow-md);
     border: 1px solid var(--gray-light);
-    transition: var(--transition);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.experience-card--featured {
-    margin-bottom: 24px;
-    border-color: rgba(67, 97, 238, 0.25);
-    height: auto;
+.experience-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(67, 97, 238, 0.3);
 }
 
-.dark-theme .experience-card--featured {
-    border-color: rgba(144, 168, 255, 0.28) !important;
-}
-
-.experience-top {
+.exp-timeline-header {
     display: flex;
     align-items: flex-start;
-    gap: 18px;
+    justify-content: space-between;
+    gap: 16px;
     margin-bottom: 18px;
 }
 
-.experience-meta {
-    flex: 1;
+.exp-timeline-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
     min-width: 0;
 }
 
 .experience-icon {
-    width: 54px;
-    height: 54px;
-    min-width: 54px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
     background: rgba(247, 37, 133, 0.12);
-    border-radius: 14px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--accent-color);
-    font-size: 1.3rem;
+    font-size: 1.2rem;
 }
 
 .experience-card h3 {
     color: var(--primary-color);
     margin-bottom: 4px;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     line-height: 1.3;
 }
 
 .position {
     color: var(--accent-color);
     font-weight: 600;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     margin-bottom: 0;
 }
 
 .exp-list {
     list-style: none;
     padding-left: 0;
-    margin-bottom: 20px;
+    margin-bottom: 0;
 }
 
 .exp-list li {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     font-size: 0.94rem;
     line-height: 1.6;
     color: var(--gray-color);
@@ -1348,40 +1394,159 @@ section {
     color: #34d399;
 }
 
-.exp-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--gray-light);
-}
-
-.dark-theme .exp-tags {
-    border-top-color: #3f3f46;
-}
-
-.exp-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--dark-color);
-    background-color: rgba(67, 97, 238, 0.06);
-    border: 1px solid rgba(67, 97, 238, 0.16);
-}
-
-.dark-theme .exp-tag {
-    color: #e2e8f0;
-    background-color: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.12);
-}
-
-/* Habilidades */
+/* Stack Tecnológico — Categorías */
 .skills-section {
     background-color: var(--card-bg);
+}
+
+.skills-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.skill-category-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 28px;
+    border: 1px solid var(--gray-light);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(67, 97, 238, 0.3);
+}
+
+.dark-theme .skill-category-card {
+    background-color: #2a2a2a !important;
+    border-color: #444 !important;
+}
+
+.skill-category-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.dark-theme .skill-category-header {
+    border-bottom-color: #3f3f46;
+}
+
+.skill-category-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 12px;
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.dark-theme .skill-category-icon {
+    background: rgba(144, 168, 255, 0.14);
+    color: #90a8ff;
+}
+
+.skill-category-header h3 {
+    margin: 0 0 2px;
+    font-size: 1.15rem;
+    color: var(--dark-color);
+}
+
+.dark-theme .skill-category-header h3 {
+    color: #f0f0f0;
+}
+
+.skill-category-header p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--gray-color);
+}
+
+.dark-theme .skill-category-header p {
+    color: #a0a0a0;
+}
+
+.skill-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skill-chip-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: var(--border-radius);
+    background-color: rgba(67, 97, 238, 0.035);
+    border: 1px solid rgba(67, 97, 238, 0.1);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-chip-item:hover {
+    transform: translateX(3px);
+    border-color: rgba(67, 97, 238, 0.28);
+}
+
+.dark-theme .skill-chip-item {
+    background-color: rgba(255, 255, 255, 0.035);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.skill-chip-item i {
+    font-size: 1.65rem;
+    width: 32px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.skill-chip-item > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.skill-chip-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--dark-color);
+    line-height: 1.3;
+}
+
+.dark-theme .skill-chip-name {
+    color: #f3f4f6;
+}
+
+.skill-chip-desc {
+    font-size: 0.79rem;
+    color: var(--gray-color);
+    line-height: 1.35;
+}
+
+.dark-theme .skill-chip-desc {
+    color: #a1a1aa;
+}
+
+.ts-badge-icon--sm {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.88rem !important;
+    border-radius: 7px !important;
+    flex-shrink: 0;
 }
 
 .skill-category {
@@ -2587,13 +2752,33 @@ footer p {
     .profile-stats-grid,
     .education-grid,
     .courses-grid,
-    .experience-grid {
+    .skills-categories-grid {
         grid-template-columns: 1fr;
+    }
+
+    .exp-timeline {
+        padding-left: 30px;
+    }
+
+    .exp-timeline::before {
+        left: 8px;
+    }
+
+    .exp-timeline-dot {
+        left: -30px;
+        width: 18px;
+        height: 18px;
+    }
+
+    .exp-timeline-header {
+        flex-direction: column;
+        gap: 10px;
     }
 
     .personal-info-card,
     .education-card,
-    .experience-card {
+    .experience-card,
+    .skill-category-card {
         padding: 24px 20px;
     }
 
